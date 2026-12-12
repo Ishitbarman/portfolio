@@ -1,0 +1,126 @@
+/* WEB DEV: "The Builder". Clean, sharp, precise. */
+[data-side="web"] {
+  /* text/background pairs verified by: npx tsx scripts/check-contrast.ts */
+  --bg: #07090c;
+  --bg-rgb: 7 9 12;
+  --surface: #0d1116;
+  --surface-2: #131920;
+  --fg: #f1f5f7;
+  --muted: #9aa8b4;
+  --accent: #2ec4d6;
+  --accent-text: #2ec4d6;
+  --accent-2: #e6fbfd;
+  --accent-fill: #2ec4d6;
+  --on-accent: #041014;   /* on accent-fill */
+  --line: rgb(46 196 214 / 0.16);
+  --glow: rgb(46 196 214 / 0.18);
+  --focus: #2ec4d6;
+  --selection: rgb(46 196 214 / 0.3);
+  --heading-tracking: -0.035em;
+}
+
+/* Hero: hidden until the "build" intro hands over (JS only) */
+.js .web-hero[data-intro="pending"] [data-wire] { opacity: 0; }
+
+/* crisp grid behind the portrait */
+.web-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(46 196 214 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(46 196 214 / 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 30%, transparent 85%);
+}
+
+/* Build intro: wireframe boxes */
+.wb-grid {
+  background-image:
+    linear-gradient(to right, rgb(46 196 214 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(46 196 214 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.wb-box {
+  position: absolute;
+  border: 1px solid #2ec4d6;
+  background: rgb(46 196 214 / 0.05);
+  box-shadow: 0 0 24px rgb(46 196 214 / 0.18), inset 0 0 0 1px rgb(46 196 214 / 0.08);
+  border-radius: 4px;
+  transform-style: preserve-3d;
+}
+.wb-box[data-img="1"] {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), rgb(46 196 214 / 0.35) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgb(46 196 214 / 0.35) 50%, transparent calc(50% + 0.5px)),
+    rgb(46 196 214 / 0.04);
+}
+.wb-label {
+  position: absolute;
+  top: -1.35rem;
+  left: 0;
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #2ec4d6;
+  white-space: nowrap;
+}
+
+/* Ring cursor */
+.ring-dot {
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #2ec4d6;
+}
+.ring-cursor {
+  width: 36px; height: 36px; margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  border: 1px solid rgb(241 245 247 / 0.55);
+  display: grid; place-items: center;
+  transition: width 300ms var(--ease-out), height 300ms var(--ease-out), margin 300ms var(--ease-out),
+    background-color 300ms, border-color 300ms;
+}
+.ring-cursor[data-mode="link"] { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: #2ec4d6; }
+.ring-cursor[data-mode="code"] {
+  width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  border-color: #2ec4d6; background: rgb(46 196 214 / 0.14);
+  backdrop-filter: blur(2px);
+}
+.ring-label {
+  font-family: var(--font-jbmono), monospace; font-size: 0.85rem; font-weight: 700;
+  color: #2ec4d6; opacity: 0; transform: scale(0.6);
+  transition: opacity 200ms, transform 300ms var(--ease-out);
+}
+.ring-cursor[data-mode="code"] .ring-label { opacity: 1; transform: none; }
+
+/* Wireframe assembly section */
+@property --fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+.wa-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 2rem 7rem 5.5rem 3.2rem;
+  grid-template-areas:
+    "nav nav nav nav nav nav"
+    "hero hero hero media media media"
+    "c1 c1 c2 c2 c3 c3"
+    "api api api db db db";
+  position: relative;
+  transform-style: preserve-3d;
+}
+@media (min-width: 640px) {
+  .wa-grid { grid-template-rows: 2.4rem 9rem 7rem 4rem; }
+}
+.wa-block {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) calc(var(--fill) * 14%), transparent);
+  box-shadow: 0 0 calc(var(--fill) * 26px) rgb(46 196 214 / 0.25);
+  transform-style: preserve-3d;
+}
+.wa-block::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 0.4rem;
+  left: 0.5rem;
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.68rem;
+  color: var(--accent-text);
+  white-space: nowrap;
+}

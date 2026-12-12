@@ -1,0 +1,25 @@
+/* ------------------------------------------------------------------
+   Shared intro shell (hub, web, ai, cyber). Each intro sets its own
+   background/colours; the skip affordances are always visible from
+   the very first frame (server-rendered, no animation).
+------------------------------------------------------------------- */
+.intro-shell { color: #ededed; }
+.ix-reduced { visibility: hidden; opacity: 0; }
+
+.ix-skip {
+  border-color: rgb(255 255 255 / 0.22);
+  color: rgb(255 255 255 / 0.8);
+  background: rgb(0 0 0 / 0.35);
+}
+.ix-skip:hover { border-color: rgb(255 255 255 / 0.6); color: #fff; }
+
+.ix-hint {
+  color: rgb(255 255 255 / 0.72);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+  pointer-events: none;
+}
+.ix-hint-tap { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .ix-hint-key { display: none; }
+  .ix-hint-tap { display: inline; }
+}

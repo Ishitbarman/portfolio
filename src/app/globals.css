@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "../styles/base.css";
+@import "../styles/themes/web.css";
+@import "../styles/themes/ai.css";
+@import "../styles/themes/cyber.css";
+@import "../styles/themes/profile.css";
+@import "../styles/themes/profile-dark.css";
+@import "../styles/hub.css";
+@import "../styles/intro.css";
+
+/* Pinned horizontal rail: only where it works well (mouse, tall enough screen,
+   full motion). Decided in CSS so the server-rendered layout never shifts.
+   Keep in sync with RAIL_QUERY in FeaturedRail.tsx. */
+@custom-variant rail {
+  @media (hover: hover) and (pointer: fine) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* Map theme variables into Tailwind utilities: bg-bg, text-fg, text-muted,
+   text-accent, border-line, bg-surface ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+
+  --font-display: var(--font-clash), var(--font-satoshi), sans-serif;
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
+
+  --text-step--1: var(--step--1);
+  --text-step-0: var(--step-0);
+  --text-step-1: var(--step-1);
+  --text-step-2: var(--step-2);
+  --text-step-3: var(--step-3);
+  --text-step-4: var(--step-4);
+  --text-step-5: var(--step-5);
+  --text-step-6: var(--step-6);
+}

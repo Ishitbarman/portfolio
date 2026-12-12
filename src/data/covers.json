@@ -1,0 +1,142 @@
+{
+  "agentshield": {
+    "src": "/images/projects/agentshield.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "ann-mini-project": {
+    "src": "/images/projects/ann-mini-project.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "cnn-mini-project": {
+    "src": "/images/projects/cnn-mini-project.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "dsa-in-java": {
+    "src": "/images/projects/dsa-in-java.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "nlp-mini-project": {
+    "src": "/images/projects/nlp-mini-project.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "fraudexplain": {
+    "src": "/images/projects/fraudexplain.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "genai-1-project": {
+    "src": "/images/projects/genai-1-project.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "heart-disease-prediction": {
+    "src": "/images/projects/heart-disease-prediction.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "mental-health-signal": {
+    "src": "/images/projects/mental-health-signal.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "screenshot",
+    "alt": "Screenshot of the Mental Health Signal live site"
+  },
+  "movie-recommendation-system": {
+    "src": "/images/projects/movie-recommendation-system.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "next-word-prediction-lstm": {
+    "src": "/images/projects/next-word-prediction-lstm.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "nyc-room-prediction": {
+    "src": "/images/projects/nyc-room-prediction.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "rnn-implementation": {
+    "src": "/images/projects/rnn-implementation.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "sentinel-ai": {
+    "src": "/images/projects/sentinel-ai.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "story-spark-ai": {
+    "src": "/images/projects/story-spark-ai.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "screenshot",
+    "alt": "Screenshot of the StorySparkAI (open-source contribution) live site"
+  },
+  "wanderlust": {
+    "src": "/images/projects/wanderlust.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "certificate-automation-system": {
+    "src": "/images/projects/certificate-automation-system.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "llm-safety-gateway": {
+    "src": "/images/projects/llm-safety-gateway.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "screenshot",
+    "alt": "Screenshot of the LLM Safety Gateway Dashboard live site"
+  },
+  "music-web-player-ui": {
+    "src": "/images/projects/music-web-player-ui.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  },
+  "web-dev-mini-projects": {
+    "src": "/images/projects/web-dev-mini-projects.webp",
+    "width": 1200,
+    "height": 750,
+    "kind": "styled",
+    "alt": ""
+  }
+}

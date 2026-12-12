@@ -1,0 +1,157 @@
+/* CYBERSECURITY: "The Threat Actor". Ember on gunmetal, scanlines. */
+[data-side="cyber"] {
+  /* text/background pairs verified by: npx tsx scripts/check-contrast.ts */
+  --bg: #050505;
+  --bg-rgb: 5 5 5;
+  --surface: #121315;
+  --surface-2: #2a2d33;   /* gunmetal */
+  --fg: #ede9e4;
+  --muted: #a39d97;
+  --accent: #e5372b;
+  --accent-text: #ff5d4f;
+  --accent-2: #ff7a1a;    /* molten orange, sparingly */
+  --accent-fill: #c62a1f; /* deeper ember behind button text */
+  --on-accent: #ffffff;   /* on accent-fill */
+  --line: rgb(229 55 43 / 0.2);
+  --glow: rgb(229 55 43 / 0.3);
+  --focus: #ff5d4f;
+  --selection: rgb(229 55 43 / 0.4);
+  --heading-tracking: -0.01em;
+  --heading-transform: uppercase;
+}
+
+[data-side="cyber"] .scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.025) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* ---------------- Decrypting text ---------------- */
+.dx[data-dx="wait"] .dx-c,
+.dx[data-dx="run"] .dx-c:not(.dx-on) {
+  position: relative;
+  color: transparent;
+}
+.dx[data-dx="wait"] .dx-c::after,
+.dx[data-dx="run"] .dx-c:not(.dx-on)::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-text);
+  opacity: 0.85;
+}
+.dx[data-dx="wait"] .dx-c::after { opacity: 0.25; }
+
+/* ---------------- Breach intro ---------------- */
+/* hidden until the timeline reveals them (also hides them pre-hydration) */
+.br-line, .br-alert, .br-twist { visibility: hidden; opacity: 0; }
+.br-scan {
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px);
+}
+
+/* ---------------- Cyber hero ---------------- */
+/* fade the cut-out's crop edges (bottom + sides) into the page */
+.cy-stack picture img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* ---------------- Reticle cursor ---------------- */
+html.custom-cursor,
+html.custom-cursor * { cursor: none !important; }
+html.custom-cursor input,
+html.custom-cursor textarea { cursor: text !important; }
+.reticle-cross { margin: -22px 0 0 -22px; }
+.reticle-cross .rc-ring { stroke: var(--accent-text); transition: r 200ms var(--ease-out), opacity 200ms; }
+.reticle-cross .rc-ticks { stroke: var(--fg); opacity: 0.7; }
+.reticle-cross .rc-dot { fill: var(--accent-text); }
+.reticle[data-locked] .rc-ring { opacity: 0; }
+.reticle[data-locked] .rc-ticks { opacity: 0.25; }
+.reticle-box .rb {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--accent-text);
+  border-style: solid;
+  border-width: 0;
+}
+.rb-tl { top: 0; left: 0; border-top-width: 2px !important; border-left-width: 2px !important; }
+.rb-tr { top: 0; right: 0; border-top-width: 2px !important; border-right-width: 2px !important; }
+.rb-bl { bottom: 0; left: 0; border-bottom-width: 2px !important; border-left-width: 2px !important; }
+.rb-br { bottom: 0; right: 0; border-bottom-width: 2px !important; border-right-width: 2px !important; }
+.reticle-label {
+  position: absolute;
+  top: -1.6rem;
+  left: 0;
+  font-family: var(--font-jbmono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--accent-text);
+  background: rgb(var(--bg-rgb) / 0.85);
+  padding: 0.1rem 0.4rem;
+}
+
+/* ---------------- Case files ---------------- */
+.dossier::before {
+  /* folder-tab corner */
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: linear-gradient(225deg, var(--surface-2) 50%, transparent 50%);
+}
+.dossier-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(229 55 43 / 0.08), transparent);
+  height: 30%;
+  transform: translateY(-110%);
+  transition: transform 1.2s var(--ease-in-out);
+}
+.dossier:hover .dossier-scan { transform: translateY(380%); }
+.redact { background: var(--surface-2); }
+
+/* ---------------- Terminal ---------------- */
+.term-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  color: var(--fg);
+}
+.term-btn:hover { border-color: var(--accent-text); color: var(--accent-text); }
+
+/* Masked beat: a soft red glint in each eye (fades only, never flashes) */
+.cy-glint {
+  position: absolute;
+  z-index: 30;
+  width: 9%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 70 50 / 0.95) 0 8%, rgb(229 55 43 / 0.45) 22%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Monolith canvas fades into the page on every side */
+.monolith-wrap {
+  -webkit-mask-image: radial-gradient(ellipse 55% 52% at 42% 50%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 55% 52% at 42% 50%, #000 45%, transparent 100%);
+}

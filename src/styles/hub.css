@@ -1,0 +1,176 @@
+/* ------------------------------------------------------------------
+   Hub: intro, kinetic name, atmosphere layers, portals, transitions.
+------------------------------------------------------------------- */
+
+/* --- Hero stage ---------------------------------------------------- */
+/* Before the entrance runs, hide what it animates in (JS + full motion only,
+   so no-JS and reduced-motion visitors always see the content). */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hub-stage[data-state="pre"] .char { transform: translateY(115%); }
+  .js .hub-stage[data-state="pre"] .hub-photo,
+  .js .hub-stage[data-state="pre"] .hub-reveal { opacity: 0; }
+}
+/* --pt: space for the nav; --ph: photo height.
+   Below 1024px everything is in normal flow: name, then photo, then text, so
+   both name lines are always fully readable. The layered depth effect
+   (name behind the photo) is desktop-only. */
+.hub-stage {
+  --pt: 8.5rem;
+  --ph: min(54svh, 520px);
+  padding-top: var(--pt);
+}
+.hub-stage .name-layer { margin-bottom: 1rem; }
+@media (min-width: 768px) {
+  .hub-stage { --pt: 7rem; --ph: min(58svh, 640px); }
+}
+@media (min-width: 1024px) {
+  .hub-stage { --ph: min(90svh, 1345px); padding-top: 0; }
+  .hub-stage .name-layer { top: 12svh; margin-bottom: 0; }
+}
+
+.hub-name {
+  font-family: var(--font-clash), sans-serif;
+  font-weight: 600;
+  font-size: min(20vw, 11rem);
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+@media (max-width: 1023px) and (max-height: 500px) {
+  /* landscape phones: one line, so the photo still shows on the first screen */
+  .hub-name { font-size: 10.5vw; }
+  .hub-name .hub-name-line { display: inline-block; margin-inline: 0.12em; }
+  .hub-stage { --pt: 6rem; }
+}
+@media (min-width: 1024px) {
+  /* tracks width AND height so it clears the text block on short screens */
+  .hub-name { font-size: clamp(4.5rem, min(19vw, 27svh), 24rem); }
+}
+.hub-name .char {
+  display: inline-block;
+  will-change: transform, font-variation-settings;
+  font-variation-settings: "wght" var(--w, 600);
+}
+.hub-name-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+/* outline copy sits above the photo: only the stroke shows, so the
+   name reads as passing behind the portrait */
+.hub-name--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(244 244 245 / 0.55);
+}
+.hub-photo img {
+  /* soft grounding fade at the feet */
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+
+/* --- Atmosphere: one layer per side, shown when that theme is active
+       (page theme or a portal hover preview). Pure CSS, GPU-friendly. --- */
+.atmo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.atmo > div { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms var(--ease-in-out); }
+.atmo-hub {
+  background:
+    radial-gradient(60% 50% at 70% 40%, rgb(255 255 255 / 0.06), transparent 70%),
+    radial-gradient(40% 40% at 15% 85%, rgb(255 255 255 / 0.03), transparent 70%);
+}
+[data-side="hub"] .atmo-hub,
+[data-side="web"] .atmo-web,
+[data-side="ai"] .atmo-ai,
+[data-side="cyber"] .atmo-cyber { opacity: 1; }
+
+/* WEB: crisp grid drifting, a scanning cyan line */
+.atmo-web {
+  background-image:
+    linear-gradient(to right, rgb(46 196 214 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(46 196 214 / 0.12) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(70% 60% at 60% 45%, #000, transparent 85%);
+  animation: atmo-grid 14s linear infinite;
+}
+.atmo-web::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, #2ec4d6, transparent);
+  box-shadow: 0 0 24px 2px rgb(46 196 214 / 0.5);
+  animation: atmo-sweep 5s var(--ease-in-out) infinite;
+}
+@keyframes atmo-grid { to { background-position: 72px 72px, 72px 72px; } }
+@keyframes atmo-sweep { 0% { left: -2%; } 100% { left: 102%; } }
+
+/* AI: drifting violet / cyan nebula + node dots */
+.atmo-ai {
+  background:
+    radial-gradient(35% 40% at var(--ax, 30%) var(--ay, 35%), rgb(139 92 246 / 0.35), transparent 70%),
+    radial-gradient(30% 35% at 75% 65%, rgb(34 211 238 / 0.18), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(180 156 251 / 0.25) 1px, transparent 1.5px) 0 0 / 36px 36px;
+  animation: atmo-drift 16s ease-in-out infinite alternate;
+}
+@keyframes atmo-drift {
+  0% { --ax: 25%; --ay: 30%; transform: scale(1); }
+  100% { --ax: 45%; --ay: 55%; transform: scale(1.06); }
+}
+@property --ax { syntax: "<percentage>"; inherits: false; initial-value: 30%; }
+@property --ay { syntax: "<percentage>"; inherits: false; initial-value: 35%; }
+
+/* CYBER: smoky ember glow, scanlines, slow pulse (0.5 Hz, far below 3 flashes/s) */
+.atmo-cyber {
+  background:
+    radial-gradient(55% 45% at 50% 100%, rgb(229 55 43 / 0.28), transparent 70%),
+    radial-gradient(30% 30% at 85% 20%, rgb(255 122 26 / 0.08), transparent 70%),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px);
+  animation: atmo-pulse 2s ease-in-out infinite alternate;
+}
+@keyframes atmo-pulse { from { filter: brightness(0.85); } to { filter: brightness(1.15); } }
+
+/* --- Portals --------------------------------------------------------- */
+.portal { container-type: inline-size; }
+.portal-name {
+  /* fits the longest side name ("Cybersecurity") inside its card at any width */
+  font-size: clamp(1.6rem, 11.5cqi, 4.5rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+.portal-arrow { transition: transform 400ms var(--ease-out); }
+.portal:hover .portal-arrow,
+.portal:focus-within .portal-arrow { transform: translate(6px, -6px); }
+
+/* --- Transitions -------------------------------------------------------- */
+.tx-gridpaper {
+  background-image:
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 100% 72px;
+}
+.tx-dots {
+  background: radial-gradient(circle at 1px 1px, var(--accent) 1.2px, transparent 1.6px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 70%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo > div, .atmo-web::after { animation: none !important; }
+}
+
+/* Portal portrait: hidden until hover/focus, then fades in and settles,
+   blended into the card glow. Touch devices: always shown, no motion. */
+.portal-portrait {
+  opacity: 0;
+  transform: scale(1.06) translateX(4%);
+  transform-origin: 70% 30%;
+  transition: opacity 600ms var(--ease-out), transform 1100ms var(--ease-out);
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 62% 30%, #000 30%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 85% at 62% 30%, #000 30%, transparent 72%);
+}
+.portal:hover .portal-portrait,
+.portal:focus-within .portal-portrait {
+  opacity: 0.95;
+  transform: none;
+}
+/* keeps the card text readable over the photo */
+.portal-scrim {
+  background: linear-gradient(to top, var(--surface) 12%, rgb(var(--bg-rgb) / 0.55) 42%, transparent 70%);
+}
+@media (hover: none), (pointer: coarse) {
+  .portal-portrait { opacity: 0.7; transform: none; transition: none; }
+}

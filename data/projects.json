@@ -1,0 +1,443 @@
+[
+  {
+    "name": "AgentShield",
+    "slug": "agentshield",
+    "description": "A hackathon prototype that detects prompt injection and agent manipulation, gating every AI agent action as allow, quarantine or block.",
+    "longDescription": "AgentShield puts a security monitor and policy gate between an AI agent and its tools: the agent (scripted or Gemini-powered) only proposes actions, and the backend decides whether each one runs, pauses for the user or is blocked. Every step appears in a live timeline and is written to a JSON Lines audit log. Tools are simulated so manipulation attempts can be demonstrated safely.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "React",
+      "Vite",
+      "Gemini API"
+    ],
+    "category": "Cybersecurity",
+    "sides": [
+      "cyber",
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/Triton-Hackathon-Initial",
+    "live": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "name": "ANN Iris Classification",
+    "slug": "ann-mini-project",
+    "description": "Classifies iris flowers with a perceptron and a two-hidden-layer neural network, improving accuracy from 90% to 96.7%.",
+    "longDescription": "Using the classic Iris dataset, a scikit-learn perceptron baseline is compared with a Keras ANN after scaling and a stratified split. The hidden layers fix most of the perceptron's errors on the two classes that a straight line can't separate (Versicolor and Virginica), and training curves show how the network learns.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "scikit-learn",
+      "pandas",
+      "Jupyter"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/ANN-Mini-Project",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "CNN Digit Recognition (MNIST)",
+    "slug": "cnn-mini-project",
+    "description": "Compares a perceptron, an ANN and a CNN on handwritten digit recognition, with the CNN reaching 99.1% test accuracy.",
+    "longDescription": "Three Keras models of increasing capacity are trained on the 60,000-image MNIST dataset and evaluated on 10,000 test digits: perceptron 90.9%, ANN 97.6% and CNN 99.1%. The notebook visualises training curves, side-by-side predictions and the CNN's confusion matrix to show why convolutions win.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "NumPy",
+      "Matplotlib",
+      "Jupyter"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/CNN-Mini-Project",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "DSA in Java",
+    "slug": "dsa-in-java",
+    "description": "30 Data Structures & Algorithms programs in Java, from Kadane's algorithm and trapping rainwater to bit tricks and recursion.",
+    "longDescription": "A topic-organised collection of DSA practice in Java covering arrays, 2D arrays, sorting, strings, bit manipulation and recursion. It includes classic problems such as Kadane's maximum subarray sum, trapping rainwater, spiral matrix traversal, staircase search in a sorted matrix and fast exponentiation, with every program runnable directly with Java 11+.",
+    "stack": [
+      "Java"
+    ],
+    "category": "SDE",
+    "sides": [],
+    "repo": "https://github.com/Ishitbarman/dsa-in-java",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "Emotion Detection (NLP)",
+    "slug": "nlp-mini-project",
+    "description": "Classifies text into six emotions using classic NLP preprocessing and ML models, reaching 86% accuracy with TF-IDF and Logistic Regression.",
+    "longDescription": "16,000 labelled sentences are cleaned (lowercasing, removing punctuation, digits and emojis, NLTK stopword removal) and vectorised with Bag of Words and TF-IDF. Naive Bayes and Logistic Regression are compared across the six emotions, and Logistic Regression on TF-IDF performs best at 86.2% accuracy.",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "NLTK",
+      "pandas",
+      "Jupyter"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/NLP-Mini-Project",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "FraudExplain",
+    "slug": "fraudexplain",
+    "description": "Explains why a bank transaction was flagged, in plain language for customers and technical terms for investigators, using Gemini and MCP tools.",
+    "longDescription": "FraudExplain turns terse anomaly codes such as velocity spikes, geographic mismatches and structuring into grounded explanations: a friendly customer message, an investigator summary, a risk level, a clarity score and suggested next steps. Gemini can call bank-mcp tools over the Model Context Protocol for extra banking context, and strict prompting forbids invented evidence or calling anything definite fraud. Built at a hackathon with an Express backend and a lightweight HTML/JS front end.",
+    "stack": [
+      "Node.js",
+      "Express",
+      "Google Gemini",
+      "Model Context Protocol",
+      "bank-mcp",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai",
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/FraudExplain",
+    "live": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "name": "GenAI Mood Chatbot",
+    "slug": "genai-1-project",
+    "description": "A LangChain chatbot with switchable angry, funny and sad personalities, powered by Mistral AI, plus local Hugging Face embeddings.",
+    "longDescription": "A Streamlit chat app (with a matching terminal version) lets users pick the AI's personality through system prompts and keeps the full conversation history in session memory. The project also explores text embeddings with the sentence-transformers all-MiniLM-L6-v2 model running locally.",
+    "stack": [
+      "Python",
+      "LangChain",
+      "Mistral AI",
+      "Hugging Face",
+      "sentence-transformers",
+      "Streamlit"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/GenAI-1-Project",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "Heart Disease Prediction",
+    "slug": "heart-disease-prediction",
+    "description": "A Streamlit app that estimates heart disease risk from 11 clinical measurements with a Logistic Regression model.",
+    "longDescription": "Five classifiers were compared on a 918-patient heart disease dataset, and Logistic Regression was chosen at 86.4% accuracy and 0.879 F1. The Streamlit app turns readable form inputs into the model's one-hot, standardised features and returns a high or low risk result instantly.",
+    "stack": [
+      "Python",
+      "Streamlit",
+      "scikit-learn",
+      "pandas",
+      "joblib"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/Heart-Disease-Prediction",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "Mental Health Signal",
+    "slug": "mental-health-signal",
+    "description": "Predicts a student's mental health score from social media, sleep and study habits with a Random Forest served through a FastAPI web app.",
+    "longDescription": "Trained on survey data from 5,000 students, a scikit-learn pipeline handles skewed, ordinal and categorical features and feeds a Random Forest regressor (R² 0.88, MAE 0.35), chosen after comparing it with linear regression and a tuned forest. A FastAPI backend with strict Pydantic validation serves predictions to an HTML/CSS/JS front end that explains any rejected inputs.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "scikit-learn",
+      "pandas",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/Mental_Health_Signal",
+    "live": "https://mental-health-signal-3yjf.onrender.com",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "name": "Movie Recommendation System",
+    "slug": "movie-recommendation-system",
+    "description": "A content-based movie recommender that finds similar films across 45K titles with TF-IDF and shows live posters from TMDB.",
+    "longDescription": "A FastAPI backend computes cosine similarity over TF-IDF vectors of movie overviews, genres and taglines, then adds posters and details from the TMDB API. A Streamlit front end offers live search suggestions, a trending/popular home feed, \"because you liked\" and same-genre recommendations, and a details page for every film.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Streamlit",
+      "scikit-learn",
+      "pandas",
+      "NumPy",
+      "httpx",
+      "TMDB API"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/Movie-Recommendation_System",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "Next Word Prediction (LSTM)",
+    "slug": "next-word-prediction-lstm",
+    "description": "An LSTM language model, trained on about 3,000 famous quotes, that predicts the next word of your sentence in a Streamlit app.",
+    "longDescription": "A Keras LSTM trained on n-gram sequences built from a quotes dataset predicts the most likely next word for any input text. The Streamlit app loads the saved model, tokenizer and sequence length, then tokenises and pads the user's text the same way as during training.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "Streamlit",
+      "NumPy"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/Next_Word_Prediction-LSTM-",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "NYC Room Type Prediction",
+    "slug": "nyc-room-prediction",
+    "description": "Classifies NYC Airbnb listings as entire home, private room or shared room from location, price and reviews, served via FastAPI.",
+    "longDescription": "Built on the NYC Airbnb 2019 dataset, four classifiers were compared with cross-validation and a Random Forest was tuned with RandomizedSearchCV, reaching 85.6% accuracy and 0.74 macro-F1 on the test set. The full preprocessing and model pipeline is served by a FastAPI endpoint with Pydantic validation, alongside a static front end that shows the predicted type and the probability of each class.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "scikit-learn",
+      "pandas",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/NYC_Room_Prediction",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "RNN Sentiment from Scratch",
+    "slug": "rnn-implementation",
+    "description": "A minimal SimpleRNN sentiment classifier built to show, word by word, how a recurrent network's hidden state evolves.",
+    "longDescription": "A small labelled set of positive and negative sentences is tokenised and padded, then classified with an Embedding layer, a SimpleRNN and a sigmoid output. The trained layers are reused in inspection models that expose the embeddings and the hidden state at every time step, which makes the inner workings of a recurrent network easy to see.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "Keras",
+      "NumPy",
+      "Jupyter"
+    ],
+    "category": "AI/ML",
+    "sides": [
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/RNN-Implementation-",
+    "live": "",
+    "featured": false,
+    "year": 2026
+  },
+  {
+    "name": "Sentinel AI",
+    "slug": "sentinel-ai",
+    "description": "A real-time firewall for LLM prompts that blocks prompt injection, jailbreaks and data exfiltration before they reach the model.",
+    "longDescription": "Sentinel AI sits in front of any LLM provider and inspects every prompt through structural and intent filters, combining the detected signals into a weighted risk score that decides whether to allow or block. Every decision comes with explainable reasoning, a request ID for auditing and latency tracking to keep gateway overhead in the low milliseconds. A dashboard with a prompt tester shows risk badges, signals and live metrics.",
+    "stack": [
+      "TypeScript",
+      "NestJS",
+      "Next.js",
+      "React",
+      "MongoDB",
+      "Mongoose",
+      "Framer Motion"
+    ],
+    "category": "Cybersecurity",
+    "sides": [
+      "cyber",
+      "ai"
+    ],
+    "repo": "https://github.com/Ishitbarman/sentinel-ai",
+    "live": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "name": "StorySparkAI (open-source contribution)",
+    "slug": "story-spark-ai",
+    "description": "A fork of an open-source platform that generates multiple AI story variations from a single prompt, used for open-source contributions.",
+    "longDescription": "StorySparkAI lets writers turn one idea into several AI-generated story variations, bookmark favourites and get AI analysis and critiques of their writing. This repository is a fork of the community project ronisarkarexe/story-spark-ai.",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Redux",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Gemini API",
+      "OpenAI API"
+    ],
+    "category": "Web",
+    "sides": [
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/story-spark-ai",
+    "live": "https://storysparkai.vercel.app",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "name": "WanderLust",
+    "slug": "wanderlust",
+    "description": "A full-stack travel stay listing platform where users list, review and map places to stay, with authentication and image uploads.",
+    "longDescription": "An Express and MongoDB MVC app with Passport authentication, owner-only editing, 1-5 star reviews and Joi server-side validation. Listing images upload to Cloudinary, and locations are geocoded with OpenStreetMap Nominatim and shown on Leaflet maps.",
+    "stack": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "EJS",
+      "Passport.js",
+      "Cloudinary",
+      "Leaflet",
+      "Joi"
+    ],
+    "category": "Web",
+    "sides": [
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/WanderLust",
+    "live": "",
+    "featured": true,
+    "year": 2026
+  },
+  {
+    "name": "Certificate Automation System",
+    "slug": "certificate-automation-system",
+    "description": "Automatically generates and emails personalised certificates to eligible event attendees, cutting manual work for club event teams.",
+    "longDescription": "A Streamlit tool where organisers upload a certificate template and an attendance sheet (CSV or Excel). It filters eligible participants, renders each name onto the template with Pillow and emails every certificate through Gmail SMTP.",
+    "stack": [
+      "Python",
+      "Streamlit",
+      "pandas",
+      "Pillow",
+      "SMTP"
+    ],
+    "category": "SDE",
+    "sides": [
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/certificate-automation-system",
+    "live": "",
+    "featured": false,
+    "year": 2025
+  },
+  {
+    "name": "LLM Safety Gateway Dashboard",
+    "slug": "llm-safety-gateway",
+    "description": "A React dashboard for an LLM safety gateway: test prompts, review blocked attempts and track safety stats in real time.",
+    "longDescription": "The monitoring front end for the SentinelAI safety gateway, with pages for a live prompt tester, blocked prompts, blocked-report management, today's and overall statistics and a visual walkthrough of the filtering workflow. It ships with a built-in mock API so the full interface runs without a backend, and switches to a real gateway through one environment variable.",
+    "stack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Chart.js",
+      "Framer Motion",
+      "Axios"
+    ],
+    "category": "Cybersecurity",
+    "sides": [
+      "cyber",
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/LLM-Safety-Gateway",
+    "live": "https://sentine.netlify.app",
+    "featured": true,
+    "year": 2025
+  },
+  {
+    "name": "Music Web Player UI",
+    "slug": "music-web-player-ui",
+    "description": "A pixel-focused recreation of a music-streaming web player interface, built with pure HTML and CSS to practise complex layouts.",
+    "longDescription": "A static, dark-themed music player interface with a sidebar library, album card grids and a bottom playback bar with custom-styled progress and volume sliders. Built entirely with Flexbox and media queries, it practises reusable card components and responsive layout without any JavaScript.",
+    "stack": [
+      "HTML",
+      "CSS"
+    ],
+    "category": "Web",
+    "sides": [
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/music-web-player-ui",
+    "live": "",
+    "featured": false,
+    "year": 2025
+  },
+  {
+    "name": "Web Dev Mini Projects",
+    "slug": "web-dev-mini-projects",
+    "description": "Four vanilla JavaScript browser projects (Simon Says, a Todo app, a number guessing game and a random colour generator) built to master DOM fundamentals.",
+    "longDescription": "A collection of small front-end projects built with plain HTML, CSS and JavaScript during a web development course. Simon Says tracks a growing colour sequence across levels, the Todo app uses event delegation to add and delete tasks, the Guessing Game validates input and gives too-big/too-small hints, and the Random Color Generator paints and labels random RGB colours.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "category": "Web",
+    "sides": [
+      "web"
+    ],
+    "repo": "https://github.com/Ishitbarman/web-dev-mini-projects",
+    "live": "",
+    "featured": false,
+    "year": 2025
+  }
+]

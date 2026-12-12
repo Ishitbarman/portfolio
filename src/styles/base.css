@@ -1,0 +1,285 @@
+/* ------------------------------------------------------------------
+   Base design system: tokens shared by every side.
+   Per-side colours live in ./themes/*.css and only redefine the
+   --bg/--fg/--accent... variables declared here.
+------------------------------------------------------------------- */
+
+:root {
+  /* spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --section-y: clamp(3.5rem, 8.4vw, 7rem); /* was clamp(5rem, 12vw, 10rem): -30% */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max-w: 90rem;
+
+  /* fluid type scale */
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --step-3: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  /* headings: below ~700px the second slope takes over, so the longest word
+     still fits a 320px screen (uppercase included) */
+  --step-4: clamp(1.9rem, min(1.9rem + 3.4vw, 0.3rem + 9vw), 5rem);
+  --step-5: clamp(2.3rem, min(2rem + 7vw, 0.6rem + 8.8vw), 9rem);
+  --step-6: clamp(4rem, 1.5rem + 12vw, 15rem);
+
+  --radius-sm: 0.375rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --theme-dur: 600ms;
+
+  /* z layers */
+  --z-scene: 0;
+  --z-content: 10;
+  --z-nav: 50;
+  --z-overlay: 80;
+  --z-cursor: 90;
+  --z-grain: 100;
+
+}
+
+/* Neutral hub theme = the defaults. Declared on [data-side="hub"] too so a nested
+   hub-themed element resets variables inherited from another side. */
+:root,
+[data-side="hub"] {
+  --bg: #08080a;
+  --bg-rgb: 8 8 10;
+  --surface: #111114;
+  --surface-2: #18181c;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #f4f4f5;
+  --accent-text: #f4f4f5;
+  --accent-2: #a1a1aa;
+  --accent-fill: #f4f4f5;
+  --on-accent: #08080a;
+  --line: rgb(244 244 245 / 0.12);
+  --glow: rgb(244 244 245 / 0.08);
+  --focus: #f4f4f5;
+  --selection: rgb(244 244 245 / 0.25);
+  --heading-tracking: -0.02em;
+  --heading-transform: none;
+
+  color-scheme: dark;
+}
+
+/* Smoothly recolour everything when the side changes. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #08080a; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #f4f4f5; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #f4f4f5; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #111114; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #a1a1aa; }
+@property --surface-2 { syntax: "<color>"; inherits: true; initial-value: #18181c; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgb(244 244 245 / 0.12); }
+@property --accent-text { syntax: "<color>"; inherits: true; initial-value: #f4f4f5; }
+@property --accent-fill { syntax: "<color>"; inherits: true; initial-value: #f4f4f5; }
+
+html {
+  transition:
+    --bg var(--theme-dur) var(--ease-in-out),
+    --fg var(--theme-dur) var(--ease-in-out),
+    --accent var(--theme-dur) var(--ease-in-out),
+    --surface var(--theme-dur) var(--ease-in-out),
+    --muted var(--theme-dur) var(--ease-in-out),
+    --surface-2 var(--theme-dur) var(--ease-in-out),
+    --line var(--theme-dur) var(--ease-in-out),
+    --accent-text var(--theme-dur) var(--ease-in-out),
+    --accent-fill var(--theme-dur) var(--ease-in-out);
+  -webkit-text-size-adjust: 100%;
+  /* keep anchors and focused elements clear of the fixed nav */
+  scroll-padding-top: 6rem;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--fg);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-clash), var(--font-satoshi), sans-serif;
+  letter-spacing: var(--heading-tracking);
+  line-height: 0.95;
+  font-weight: 600;
+}
+
+h1, h2 {
+  text-transform: var(--heading-transform);
+}
+
+code, kbd, pre, .font-mono {
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+}
+
+/* Visible, theme-aware focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: calc(var(--z-overlay) + 1);
+  padding: var(--space-2) var(--space-4);
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Wide rails / 3D blocks may bleed sideways, the page itself never scrolls
+   sideways. (clip, not hidden: no scroll container, so pinning still works.) */
+main { overflow-x: clip; }
+
+/* Layout primitives */
+.container-x {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.eyebrow {
+  font-family: var(--font-jbmono), monospace;
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* Side hero: title size follows BOTH viewport width and height, so the
+   heading and portrait share the first screen even on 1366x768. */
+.side-hero-title {
+  font-size: clamp(2.75rem, min(8.5vw, 12svh), 9.5rem);
+  line-height: 0.92;
+}
+/* Soft radial glow behind the portrait: no hard edges. */
+.hero-glow {
+  position: absolute;
+  inset: -10% -15%;
+  background: radial-gradient(closest-side, var(--glow), transparent 75%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+/* Portrait fades into the page on every edge (no visible rectangle). */
+.hero-portrait {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 62%, transparent 100%);
+}
+
+/* Film grain overlay */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: var(--z-grain);
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(2) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-3%, 2%); }
+  100% { transform: translate(2%, -3%); }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { transition: none; }
+  .grain { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page { margin: 14mm 12mm; }
+  .grain, .no-print, .print-hide, .marquee, .hero-glow { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .page-enter { animation: none !important; }
+  .section { padding-block: 1.25rem !important; }
+  h1 { font-size: 30pt !important; }
+  h2 { font-size: 18pt !important; }
+  .text-step-5, .text-step-4 { font-size: 20pt !important; }
+  .text-step-3, .text-step-2 { font-size: 13pt !important; }
+  /* covers are decorative on paper: save ink */
+  [data-project-card] img { display: none !important; }
+  [data-project-card] > div:first-child { display: none !important; }
+  li, article, dl > div { break-inside: avoid; }
+  .profile-headshot { max-width: 38mm !important; margin-left: auto; }
+  /* show where external links go */
+  .print-urls a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; word-break: break-all; }
+  .print-urls a[href^="mailto:"]::after { content: ""; }
+}
+
+/* Skills marquee */
+.marquee-row {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-rev { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+}
+
+/* Readability scrim behind hero copy when a scene runs behind the whole hero */
+.hero-scrim {
+  position: absolute;
+  inset: -12% -18%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 55% at 40% 50%, rgb(var(--bg-rgb) / 0.82), rgb(var(--bg-rgb) / 0.5) 55%, transparent 80%);
+}
+
+/* Page-enter fade (project pages, /profile) */
+.page-enter { animation: page-in 450ms var(--ease-out) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: none; }
+  to { opacity: 1; }
+}

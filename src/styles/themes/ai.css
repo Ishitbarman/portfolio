@@ -1,0 +1,47 @@
+/* AI/ML: "The Mind". Intelligent, alive, flowing. */
+[data-side="ai"] {
+  /* text/background pairs verified by: npx tsx scripts/check-contrast.ts */
+  --bg: #06071a;
+  --bg-rgb: 6 7 26;
+  --surface: #0d0f2b;
+  --surface-2: #14173a;
+  --fg: #eef0ff;
+  --muted: #a6abd6;
+  --accent: #8b5cf6;
+  --accent-text: #b49cfb;
+  --accent-2: #22d3ee;
+  --accent-fill: #7c3aed; /* deeper violet behind button text */
+  --on-accent: #ffffff;   /* on accent-fill */
+  --line: rgb(139 92 246 / 0.2);
+  --glow: rgb(139 92 246 / 0.28);
+  --focus: #b49cfb;
+  --selection: rgb(139 92 246 / 0.4);
+  --heading-tracking: -0.025em;
+}
+
+/* Hero: hidden until the "model boot" intro hands over (JS only) */
+.js .side-hero[data-intro="pending"] .rv,
+.js .side-hero[data-intro="pending"] .rv-word,
+.js .side-hero[data-intro="pending"] .ai-photo { opacity: 0; }
+
+/* Scenes behind portraits fade out on every side */
+.scene-fade {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* Node cursor */
+.node-cursor {
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #eef0ff 0 25%, #b49cfb 45%, rgb(139 92 246 / 0) 70%);
+  box-shadow: 0 0 18px 6px rgb(139 92 246 / 0.55), 0 0 4px 1px rgb(34 211 238 / 0.6);
+  transition: transform 250ms var(--ease-out);
+}
+.node-cursor[data-hover="1"] { transform: scale(1.8); }
+
+/* Full-hero network: fades out toward the bottom edge only */
+.ai-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+}

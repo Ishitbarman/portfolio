@@ -1,0 +1,66 @@
+{
+  "web": {
+    "avif": "/images/web.avif",
+    "webp": "/images/web.webp",
+    "width": 895,
+    "height": 1120,
+    "blurDataURL": "data:image/webp;base64,UklGRvQAAABXRUJQVlA4WAoAAAAQAAAADwAAEwAAQUxQSFQAAAABYFTbtpLpXwTQrwnQBqxf7idAXySsghPCRjxmjCNiAuw0DJBhaot8bJFjLig8aKCsOS/k2TDW3A/y/kcPumEUjml+nQ6gykBRvhZglNAZWgtifSRWUDggegAAABAEAJ0BKhAAFAA+7WKpTamlo6IwCAEwHYlAF8kEVLhzkkRaf49YXD4AAP7s3qdZlguj78C5WnZTaFpJvcqj1LTdSlgMz40ntaw/u8Xs9E2GYJdNmgZfty3CRajIf/t4eRC0oKzo9OE9bfmiEbDyieAZelIH+Ca0vgAA",
+    "alt": "Ishit Barman in a dark jacket, smiling in front of a glass board of wireframe sketches"
+  },
+  "ai": {
+    "avif": "/images/ai.avif",
+    "webp": "/images/ai.webp",
+    "width": 895,
+    "height": 1120,
+    "blurDataURL": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4WAoAAAAQAAAADwAAEwAAQUxQSFQAAAABYFTbtpLpXwTQrwnQBqxf7idAXySsghPCRjxmjCNiAuw0DJBhaot8bJFjLig8aKCsOS/k2TDW3A/y/kcPumEUjml+nQ6gykBRvhZglNAZWgtifSRWUDggagAAALADAJ0BKhAAFAA+7WKpTamlo6IwCAEwHYlAF2AENglH5DzA1ZWkAP7ukjOxdqWa/vlqpEWY6mX2Z15PPgtWKufSWeVSccFqBseU8Cho0tydKcBOf6bKAeaa9DqGZ1jxITct9rJhRMZAAAA=",
+    "alt": "Ishit Barman smiling in front of a night city window with glowing code reflections"
+  },
+  "cyber": {
+    "avif": "/images/cyber.avif",
+    "webp": "/images/cyber.webp",
+    "width": 820,
+    "height": 1025,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZwAAW+qyNxEmbFs2RIAA/vQpLCc4Dq10iqW3/ovT0Sxom5MswxGPuIGPM08KtfSwAA==",
+    "alt": "Ishit Barman in a black hoodie and clear glasses against a dark red background"
+  },
+  "cyber-masked": {
+    "avif": "/images/cyber-masked.avif",
+    "webp": "/images/cyber-masked.webp",
+    "width": 820,
+    "height": 1025,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZwAAW+zD4T0yRD7dXhwAAP70Kb8DxdCAAwe8fk1yaE6YbpZ5jgAA",
+    "alt": "Ishit Barman in a black hood with a face mask, only the eyes visible"
+  },
+  "cyber-cut": {
+    "avif": "/images/cyber-cut.avif",
+    "webp": "/images/cyber-cut.webp",
+    "width": 820,
+    "height": 1025,
+    "blurDataURL": "data:image/webp;base64,UklGRhgBAABXRUJQVlA4WAoAAAAQAAAADwAAEwAAQUxQSJIAAAABgBvbturmPJhRzpkq4C6Ucx3uhJlLYKacoQanzO/6HoNYDUTEBOC/BQCL1hbFlYUcbAuHhpCfZbgmxqRe+PXF+6gx/zyGGMjAOvw/hy0VMuhUM4sTCik8gm12+O+b5zAdXKOpd8fNbq0DjAMmGEjhLmAMkBm+UyWpL6slIDL6xXZ307PUoC1EeKqibFfYsXY0gFZQOCBgAAAAMAQAnQEqEAAUAD7tYqlNqaWjojAIATAdiWUAyJgY0rHNHwW7rm59YSkAAP7vIAIl5QHhGQK4lEMWMRSn3cfU8bnrldpv50PnwAyoTMF1eAWCtu3vnrueIdnNGSgKEKAA",
+    "alt": "Ishit Barman in a black hoodie and clear glasses"
+  },
+  "cyber-masked-cut": {
+    "avif": "/images/cyber-masked-cut.avif",
+    "webp": "/images/cyber-masked-cut.webp",
+    "width": 820,
+    "height": 1025,
+    "blurDataURL": "data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAADwAAEwAAQUxQSKoAAAABgBvbturm3PekH0kFUKRIJbgAqoTZoQvAjJnZ7sNFsHNmfu/fE3wsISImAFFBtYm0BsN3XzOBkTiLUVK5ARsjKD+GXr02YCIWHfSkYycKkQLm1EUOYQEIzDVDUnlfggAwckZPhjwPJBLYcTrS8dQUAVigJ24ZsBBUxm5VSdW76ToEvU9M+TyAFtJpnDqydVcdUzo9eaSmUT4ws2bRaKoc7x9fXt8/v399AlZQOCBQAAAAEAMAnQEqEAAUAD7tYqlNqaWjojAIATAdiWU9Jx83x5SAAP7wJuToVwpo4RkxvIJTZRlebQNdMdU2rOO7EzYcD8gojsi3NbGqLRRRW1AAAAA=",
+    "alt": "Ishit Barman in a black hood with a face mask, only the eyes visible"
+  },
+  "hub": {
+    "avif": "/images/hub.avif",
+    "webp": "/images/hub.webp",
+    "width": 446,
+    "height": 1345,
+    "blurDataURL": "data:image/webp;base64,UklGRvYCAABXRUJQVlA4WAoAAAAQAAAADwAALwAAQUxQSMoBAAABoHPb2rG9Vr7u+3li27Zt2yltO6ls23Zl20Zn23aOz8t7Fy8iYgLAUHLVjGwY4lsKfZael8DG8+mlQEDD8ON5NJQLazteojaKRHQIG8+Qeo/0KztePCwZPylUFWt9A1hLhnfS1945wYAh3aCHcnL6+8KUfBi6/pKT5CIKaz0+JxSMKtaF9MSDa4oqyepwPZmwJpHiSTIRbSPjR7lkXqcr9GcyTtGa1aNKHHokDe2naKI/p0nrxymSKLT0f82YkIycvhdamlRIU5mTjNNf+emnaKKwFuO3k0vg9LsgltWKxIvqLkBzRSXnFNGOqj5QJCQnOYW1jJiUrxTRm48Kaz8eeJxQQMuWKaDzWPBZrP81pqlCuoGJ6a2AhqT8R3ruYfCoorAGcU36mBaDIeMXaQBzpO+ZMWC4IvWlpVykJBZ8tkodyfNLqo8XM0nqDOekGfgxA6RBMFs6h43pLE2GjtKHtBgsVZw2QtGAwiWwGPL8oVOYFC+kNngYUr3UDTwOS8PwwXJSN/AZL82K8Zmon7mglbQ+xqOqgkWgxP9aHW++/i+NxxnNwDekGBONqBOpGa11+B6T3c+r22qRkv76UQBImTG7BTwa79teHlZQOCAGAQAAsAUAnQEqEAAwAD7tZKpOqaWjoiqsATAdiUAXYYJLZgP4JAB1kBo18+BTYz2JIVjHJUfFZhYAAP6mXRkrqBPefgL+eaio6gtER3tOE01BLzrszi9ue878LhoNd7j+K+EKpPca9Zb5UdNnZ/kpExT/VSy1DrAf+JSh3dI55klh4JfyIwHemsqZoPeoENKWSxgJ9ADy+E6G3Rw7rcQm0c2Bx1ZJupDB68gdF2xSoUxMFx0SFZQPkNEgs3DozQIu68ddIw6P5rensmnxOf2jjFO3rTuf8x9/1L1gO8q6zYrqlr9TtNfXe/ge2//N9VqRI1v/59grcQu9SAPMlm+7+juAEi2mew1gAA==",
+    "alt": "Ishit Barman standing in a navy suit, hands in pockets, smiling"
+  },
+  "headshot": {
+    "avif": "/images/headshot.avif",
+    "webp": "/images/headshot.webp",
+    "width": 764,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgAw9vxVN/f+/LtAD94tYMxBYnkORrJEO8nWfwzEVLtBCKNMFqDXwfeWzcmN8u9GWoPef0BapadYn3Zo/oewGKFDpEJ9Xdp0QNmGF0Bn9zjDxB2f7H0bMPCK7tNsG5iVjOWDC24AAA",
+    "alt": "Headshot of Ishit Barman in a navy blazer, smiling"
+  }
+}

@@ -1,0 +1,21 @@
+/* FULL PROFILE: calm, light, recruiter-friendly, prints well. */
+[data-side="profile"] {
+  /* text/background pairs verified by: npx tsx scripts/check-contrast.ts */
+  --bg: #f6f5f1;
+  --bg-rgb: 246 245 241;
+  --surface: #ffffff;
+  --surface-2: #ecebe6;
+  --fg: #141414;
+  --muted: #55524d;
+  --accent: #1d4ed8;
+  --accent-text: #1d4ed8;
+  --accent-2: #141414;
+  --accent-fill: #1d4ed8;
+  --on-accent: #ffffff;
+  --line: rgb(20 20 20 / 0.12);
+  --glow: rgb(29 78 216 / 0.1);
+  --focus: #1d4ed8;
+  --selection: rgb(29 78 216 / 0.2);
+  --heading-tracking: -0.02em;
+  color-scheme: light;
+}

@@ -1,0 +1,27 @@
+/* FULL PROFILE, dark mode. Only on screen: printing always uses the light
+   profile theme. Applies when <html data-mode="dark"> (set before first
+   paint by the boot script from the saved choice or prefers-color-scheme).
+   Also matches nested profile-themed elements (e.g. the page-transition
+   overlay) so nothing flashes light on the way in. */
+@media screen {
+  :root[data-mode="dark"][data-side="profile"],
+  :root[data-mode="dark"] [data-side="profile"] {
+    /* text/background pairs verified by: npx tsx scripts/check-contrast.ts */
+    --bg: #111113;
+    --bg-rgb: 17 17 19;
+    --surface: #19191c;
+    --surface-2: #242428;
+    --fg: #ececee;
+    --muted: #a7a7ae;
+    --accent: #8db0ff;
+    --accent-text: #8db0ff;
+    --accent-2: #ececee;
+    --accent-fill: #2f5fd8;
+    --on-accent: #ffffff;
+    --line: rgb(236 236 238 / 0.13);
+    --glow: rgb(141 176 255 / 0.12);
+    --focus: #8db0ff;
+    --selection: rgb(141 176 255 / 0.3);
+    color-scheme: dark;
+  }
+}
